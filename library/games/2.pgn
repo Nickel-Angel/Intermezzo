@@ -1,0 +1,17 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Nickel_Angel"]
+[Black "Hakimela"]
+[Result "1-0"]
+[TimeControl "600"]
+[WhiteElo "511"]
+[BlackElo "513"]
+[Termination "Nickel_Angel 将杀获胜"]
+[Link "https://www.chess.com/game/190447183966"]
+
+1. d4 d5 2. Bf4 Na6 3. Nc3 Bf5 4. Nb5 Nf6 5. e3 c6 6. Na3 e6 7. c3 Bxa3 8. bxa3
+Qa5 9. Rc1 Qxa3 10. Nf3 Qxa2 11. Ne5 Bg4 12. Qc2 Qa5 13. Bd3 Bf5 14. O-O Bxd3
+15. Qxd3 Ng4 16. Nxg4 f6 17. e4 h5 18. Ne3 dxe4 19. Qxe4 O-O 20. Qxe6+ Kh8 21.
+Nf5 Rfe8 22. Qd7 Qb5 23. Qxg7# 1-0

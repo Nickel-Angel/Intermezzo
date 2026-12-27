@@ -1,0 +1,19 @@
+node_modules/
+.venv/
+.local/
+dist/
+exports/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+windows/**/Generated Files/
+windows/**/x64/
+windows/**/ARM64/
+windows/**/.vs/
+windows/packages/
+macos/Pods/
+macos/build/
+**/xcuserdata/
+.bundle/
+vendor/

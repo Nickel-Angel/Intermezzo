@@ -1,0 +1,53 @@
+{
+  "name": "local-chess-coach",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "react-native start",
+    "windows": ".venv\\Scripts\\python.exe desktop.py",
+    "macos": "react-native run-macos",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "server": "node scripts/server.cjs",
+    "preview": "npm run build && node scripts/server.cjs --open",
+    "build:windows": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/build-windows.ps1",
+    "build:macos": "sh scripts/build-macos.sh",
+    "desktop:macos": ".venv/bin/python desktop.py --app macos/build/Build/Products/Release/ChessCoach.app/Contents/MacOS/ChessCoach",
+    "smoke": "node tests/smoke.cjs"
+  },
+  "dependencies": {
+    "@react-native-vector-icons/material-icons": "^12.0.0",
+    "@rneui/base": "5.0.0",
+    "@rneui/themed": "5.0.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-native": "0.83.10",
+    "react-native-macos": "0.83.2",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-web": "^0.21.2",
+    "react-native-windows": "0.83.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@react-native-community/cli": "^20.0.0",
+    "@react-native-community/cli-platform-ios": "^20.0.0",
+    "@react-native/babel-preset": "0.83.10",
+    "@react-native/metro-config": "0.83.10",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  },
+  "react-native-windows": {
+    "init-windows": {
+      "name": "ChessCoach",
+      "namespace": "ChessCoach",
+      "template": "cpp-app"
+    }
+  }
+}
