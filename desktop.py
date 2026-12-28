@@ -13,13 +13,35 @@ from app.main import app
 ROOT = Path(__file__).parent.resolve()
 
 
+def default_app() -> Path:
+    if sys.platform == "darwin":
+        return ROOT / "macos/build/Build/Products/Release/ChessCoach.app/Contents/MacOS/ChessCoach"
+    return ROOT / "windows/x64/Release/ChessCoach.exe"
+
+
+def resolve_launch_command(app_path: Path) -> list[str]:
+    resolved = app_path.resolve()
+    if sys.platform == "darwin":
+        bundle = None
+        if resolved.suffix == ".app" and resolved.is_dir():
+            bundle = resolved
+        elif resolved.parent.name == "MacOS" and resolved.parent.parent.name == "Contents" and resolved.parent.parent.parent.suffix == ".app":
+            bundle = resolved.parent.parent.parent
+        if bundle is not None:
+            return ["open", "-W", "-n", str(bundle)]
+    return [str(resolved)]
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--app", type=Path, default=ROOT / "windows/x64/Release/ChessCoach.exe")
+    parser.add_argument("--app", type=Path, default=default_app())
     parser.add_argument("--serve-only", action="store_true")
     options = parser.parse_args()
-    if not options.serve_only and not options.app.is_file():
-        parser.error(f"Build the native application first: {options.app}")
+    app_path = options.app
+    if sys.platform == "darwin" and app_path.suffix == ".app" and app_path.is_dir():
+        app_path = app_path / "Contents" / "MacOS" / app_path.stem
+    if not options.serve_only and not app_path.is_file():
+        parser.error(f"Build the native application first: {app_path}")
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=8766))
     if options.serve_only:
         server.run()
@@ -31,7 +53,7 @@ def main():
             sys.exit("Cannot start the API. Check port 8766.")
         time.sleep(0.1)
     try:
-        result = subprocess.run([str(options.app.resolve())], cwd=ROOT)
+        result = subprocess.run(resolve_launch_command(options.app), cwd=ROOT)
         sys.exit(result.returncode)
     finally:
         server.should_exit = True
