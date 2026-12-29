@@ -1,10 +1,14 @@
-# Local Chess Coach · 桌面版
+# Intermezzo · 桌面版
 
 React Native 0.83.10、React Native Windows 0.83.3、React Native macOS 0.83.2、React Native Elements 5（`@rneui/themed` 和 `@rneui/base`）。Windows 与 macOS 各有原生宿主工程，使用相同的 TypeScript 界面和局面逻辑。浏览器预览使用 React Native Web。三个入口都通过回环地址调用本项目内的 FastAPI、python-chess、Stockfish 与可选 Ollama。
 
 ## 这台 Windows 电脑
 
-双击项目根目录的 **start.cmd**，或在项目根目录运行 `npm run windows`。启动器管理本地服务，关闭原生窗口时结束服务。运行期间请保留启动终端。只复制 EXE 无法运行，需保留同目录的 DLL、Bundle 和项目的 Python 环境。
+双击项目根目录的 **Intermezzo.exe**。单文件版包含 React Native 界面、Python 本地服务和 Stockfish。关闭窗口会一起结束服务。Windows x64 需要安装 Windows App Runtime 1.8。AI 讲师仍需另行配置 Ollama。
+
+请将 EXE 放在可写目录。程序从 EXE 同级的 `library/` 读取棋谱，使用 `.local/session.json` 保存会话，并将导出文件写入 `exports/`。单文件版不包含个人数据。仅复制 EXE 到新目录会启用空棋谱库，迁移时请一并复制 `library/`。
+
+从源码启动可使用 **start.cmd** 或 `npm run windows`，此时请保留终端窗口。`windows/x64/Release/` 内的同名文件是原生界面，依赖同目录的 DLL、Bundle 和单独启动的服务。
 
 另可运行 `npm run preview` 构建并打开浏览器界面。也可以运行 `npm run server` 后手动访问 http://127.0.0.1:8766/ 。按 Ctrl+C 结束服务。预览和原生启动器都占用 8766，请一次启动一个。旧项目的 8765 服务可并行使用。
 
@@ -43,11 +47,12 @@ React Native 0.83.10、React Native Windows 0.83.3、React Native macOS 0.83.2�
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.txt
 npm.cmd ci
-npm.cmd run build:windows
-npm.cmd run windows
+npm.cmd run package:windows
 ```
+
+`npm run package:windows` 先构建原生界面，再将独立的 `Intermezzo.exe` 输出到项目根目录。重新打包前请关闭正在运行的 EXE。只构建原生界面可运行 `npm run build:windows`。
 
 ### macOS 14 及以上
 
@@ -74,4 +79,4 @@ npm.cmd run build
 npm.cmd run smoke
 ```
 
-最后一项在 Windows 上使用本机 Edge 的无头模式，需空闲的 18766 测试端口与 Stockfish，操作的是临时棋谱库副本。界面源码位于 `src/`，原棋子资源位于 `assets/pieces.js`，重新生成本地棋子和箭头图片可执行 `node scripts/assets.cjs`。按钮图标由 `node scripts/icons.cjs` 生成。
+最后一项在 Windows 上使用本机 Edge 的无头模式，需空闲的 18766 测试端口与 Stockfish，操作的是临时棋谱库副本。界面源码位于 `src/`，原棋子资源位于 `assets/pieces.js`，重新生成本地棋子和箭头图片可执行 `node scripts/assets.cjs`。按钮图标由 `node scripts/icons.cjs` 生成。应用图标使用 `public/favicon.svg`，替换后运行 `npm run icons` 并重新构建，即可更新 Windows、macOS 和界面左上角的图标。

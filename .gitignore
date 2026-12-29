@@ -1,20 +1,74 @@
+# Desktop output, local session, exports and packaging
+/Intermezzo.exe
+/.local/
+/exports/
+/build/
+/release/
+/dist/
+/tmp_notes.json
+
+# Node, Metro, Vite and test output
 node_modules/
-.venv/
-.local/
-dist/
-exports/
-__pycache__/
-*.pyc
+.vite/
+.metro-cache/
+.metro-health-check*
+*.tsbuildinfo
 *.log
-.DS_Store
-windows/**/Generated Files/
-windows/**/x64/
-windows/**/ARM64/
-windows/**/.vs/
-windows/packages/
-macos/Pods/
-macos/build/
-macos/.xcode.env.local
-**/xcuserdata/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
+
+# Windows native builds (keep source icons and the bundled Stockfish EXE)
+/windows/**/Generated Files/
+/windows/**/x64/
+/windows/**/x86/
+/windows/**/Win32/
+/windows/**/ARM64/
+/windows/**/ARM64EC/
+/windows/packages/
+/windows/**/*.pdb
+/windows/**/*.msix*
+/windows/**/*.appx
+/windows/**/*.appxbundle
+/windows/**/*.cer
+.vs/
+*.suo
+*.user
+*.pfx
+
+# macOS, Xcode, CocoaPods and Bundler
+/macos/Pods/
+/macos/build/
+/macos/DerivedData/
+/macos/.xcode.env.local
+xcuserdata/
+*.xcuserstate
+*.xcarchive/
+*.dSYM/
 .bundle/
 vendor/
+
+# Local settings, editors and OS files
+.env
+.env.*
+!.env.example
+!.env.*.example
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

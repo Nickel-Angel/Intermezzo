@@ -38,7 +38,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Local Chess Coach",
+    title="Intermezzo",
     description="基于 Stockfish + python-chess + Ollama 本地大模型的中文国际象棋复盘、演绎与教学工具",
     version="0.1.0",
     lifespan=lifespan,

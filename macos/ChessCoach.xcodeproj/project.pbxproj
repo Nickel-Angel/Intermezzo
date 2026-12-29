@@ -16,10 +16,10 @@
 
 /* Begin PBXFileReference section */
 		0646FB4756B568B4C5CD8CE7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* ChessCoach.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChessCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07F961A680F5B00A75B9A /* Intermezzo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Intermezzo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3AD09578F3F6B92AAE0FCFDD /* libPods-ChessCoach-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ChessCoach-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		48011163191F3FEFA250206C /* Pods-ChessCoach-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ChessCoach-macOS.release.xcconfig"; path = "Target Support Files/Pods-ChessCoach-macOS/Pods-ChessCoach-macOS.release.xcconfig"; sourceTree = "<group>"; };
-		514201492437B4B30078DB4F /* ChessCoach.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChessCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		514201492437B4B30078DB4F /* Intermezzo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Intermezzo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5142014C2437B4B30078DB4F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		514201512437B4B40078DB4F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		514201562437B4B40078DB4F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -92,8 +92,8 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* ChessCoach.app */,
-				514201492437B4B30078DB4F /* ChessCoach.app */,
+				13B07F961A680F5B00A75B9A /* Intermezzo.app */,
+				514201492437B4B30078DB4F /* Intermezzo.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -125,8 +125,8 @@
 			dependencies = (
 			);
 			name = "ChessCoach-iOS";
-			productName = ChessCoach;
-			productReference = 13B07F961A680F5B00A75B9A /* ChessCoach.app */;
+			productName = Intermezzo;
+			productReference = 13B07F961A680F5B00A75B9A /* Intermezzo.app */;
 			productType = "com.apple.product-type.application";
 		};
 		514201482437B4B30078DB4F /* ChessCoach-macOS */ = {
@@ -146,8 +146,8 @@
 			dependencies = (
 			);
 			name = "ChessCoach-macOS";
-			productName = ChessCoach;
-			productReference = 514201492437B4B30078DB4F /* ChessCoach.app */;
+			productName = Intermezzo;
+			productReference = 514201492437B4B30078DB4F /* Intermezzo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -339,8 +339,8 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = ChessCoach;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.ChessCoach";
+				PRODUCT_NAME = Intermezzo;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -360,8 +360,8 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = ChessCoach;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.ChessCoach";
+				PRODUCT_NAME = Intermezzo;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -383,8 +383,8 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = ChessCoach;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.ChessCoach";
+				PRODUCT_NAME = Intermezzo;
 				SDKROOT = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -406,8 +406,8 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = ChessCoach;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.ChessCoach";
+				PRODUCT_NAME = Intermezzo;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};

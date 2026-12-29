@@ -6,11 +6,11 @@ import React_RCTAppDelegate
 import ReactAppDependencyProvider
 
 @main
-struct ChessCoachApp: App {
+struct IntermezzoApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
   var body: some Scene {
-    Window("ChessCoach", id: "main") {
+    Window("Intermezzo", id: "main") {
       ReactNativeView(factory: appDelegate.reactNativeFactory)
     }
     .defaultSize(width: 1280, height: 720)
@@ -65,7 +65,7 @@ struct ReactNativeView: NSViewRepresentable {
   let factory: RCTReactNativeFactory
 
   func makeNSView(context: Context) -> NSView {
-    factory.rootViewFactory.view(withModuleName: "ChessCoach")
+    factory.rootViewFactory.view(withModuleName: "Intermezzo")
   }
 
   func updateNSView(_ nsView: NSView, context: Context) {}

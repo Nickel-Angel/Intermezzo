@@ -1,8 +1,9 @@
 {
-  "name": "local-chess-coach",
+  "name": "intermezzo",
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "icons": "node scripts/app-icons.cjs",
     "start": "react-native start",
     "windows": ".venv\\Scripts\\python.exe desktop.py",
     "macos": "react-native run-macos",
@@ -12,8 +13,9 @@
     "server": "node scripts/server.cjs",
     "preview": "npm run build && node scripts/server.cjs --open",
     "build:windows": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/build-windows.ps1",
+    "package:windows": "npm run build:windows && .venv\\Scripts\\python.exe -m PyInstaller --noconfirm --workpath .local/pyinstaller --distpath . scripts/Intermezzo.spec",
     "build:macos": "sh scripts/build-macos.sh",
-    "desktop:macos": ".venv/bin/python desktop.py --app macos/build/Build/Products/Release/ChessCoach.app/Contents/MacOS/ChessCoach",
+    "desktop:macos": ".venv/bin/python desktop.py --app macos/build/Build/Products/Release/Intermezzo.app/Contents/MacOS/Intermezzo",
     "smoke": "node tests/smoke.cjs"
   },
   "dependencies": {

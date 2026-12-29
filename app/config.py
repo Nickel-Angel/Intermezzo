@@ -1,10 +1,14 @@
 from pathlib import Path
 import os
 import shutil
+import sys
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-ENGINES_DIR = BASE_DIR / "engines"
-WEB_DIR = BASE_DIR / "dist"
+# A one-file build unpacks its resources to a temporary directory.
+# User files must stay beside the launcher when that directory disappears.
+RESOURCE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else RESOURCE_DIR
+ENGINES_DIR = RESOURCE_DIR / "engines"
+WEB_DIR = RESOURCE_DIR / "dist"
 LIBRARY_DIR = BASE_DIR / "library"
 
 

@@ -230,7 +230,7 @@ export function numberOf(fen: string) {
 }
 export function mainPGN(g: Game, result?: string) {
   const headers: Notes = {
-    Event: "Local Chess Coach",
+    Event: "Intermezzo",
     White: "White",
     Black: "Black",
     ...g.headers,

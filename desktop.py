@@ -15,8 +15,8 @@ ROOT = Path(__file__).parent.resolve()
 
 def default_app() -> Path:
     if sys.platform == "darwin":
-        return ROOT / "macos/build/Build/Products/Release/ChessCoach.app/Contents/MacOS/ChessCoach"
-    return ROOT / "windows/x64/Release/ChessCoach.exe"
+        return ROOT / "macos/build/Build/Products/Release/Intermezzo.app/Contents/MacOS/Intermezzo"
+    return ROOT / "windows/x64/Release/Intermezzo.exe"
 
 
 def resolve_launch_command(app_path: Path) -> list[str]:
@@ -42,7 +42,9 @@ def main():
         app_path = app_path / "Contents" / "MacOS" / app_path.stem
     if not options.serve_only and not app_path.is_file():
         parser.error(f"Build the native application first: {app_path}")
-    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=8766))
+    # Windowed builds have no console streams for Uvicorn to format.
+    logging_options = {"log_config": None, "access_log": False} if sys.stderr is None else {}
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=8766, **logging_options))
     if options.serve_only:
         server.run()
         return
@@ -50,6 +52,13 @@ def main():
     thread.start()
     while not server.started:
         if not thread.is_alive():
+            if getattr(sys, "frozen", False):
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(
+                    None, "本地服务启动失败，请检查 Intermezzo 是否已打开或端口 8766 是否被占用。",
+                    "Intermezzo", 0x10,
+                )
+                sys.exit(1)
             sys.exit("Cannot start the API. Check port 8766.")
         time.sleep(0.1)
     try:

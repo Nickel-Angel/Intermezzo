@@ -62,6 +62,12 @@ with TemporaryDirectory() as temp:
     const click = (text) => item(text).click();
     const board = page.locator('[aria-label="棋盘"]');
     await board.waitFor();
+    await item("Intermezzo").waitFor();
+    if (!(await page.title()).startsWith("Intermezzo"))
+      throw Error("Unexpected title");
+    const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+    if (!icon || !(await page.request.get(new URL(icon, url).href)).ok())
+      throw Error("Missing favicon");
     await item("重新分析").waitFor();
     await page
       .getByText(/深度 \d/)

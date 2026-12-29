@@ -274,7 +274,7 @@ def cmd_export_pgn(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Local Chess Coach 棋谱库与稀疏笔记校验工具")
+    parser = argparse.ArgumentParser(description="Intermezzo 棋谱库与稀疏笔记校验工具")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_list = sub.add_parser("list", help="列出 library/ 下全部棋谱文件")

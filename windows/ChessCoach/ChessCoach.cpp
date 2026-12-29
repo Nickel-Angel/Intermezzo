@@ -3,6 +3,7 @@
 
 #include "pch.h"
 #include "ChessCoach.h"
+#include "winrt/Microsoft.UI.Interop.h"
 
 #include "AutolinkedNativeModules.g.h"
 
@@ -75,7 +76,17 @@ _Use_decl_annotations_ int CALLBACK WinMain(HINSTANCE instance, HINSTANCE, PSTR 
 
   // Get the AppWindow so we can configure its initial title and size
   auto appWindow{reactNativeWin32App.AppWindow()};
-  appWindow.Title(L"Local Chess Coach");
+  appWindow.Title(L"Intermezzo");
+  const auto hwnd = winrt::Microsoft::UI::GetWindowFromWindowId(appWindow.Id());
+  const auto windowDpi = GetDpiForWindow(hwnd);
+  const auto setIcon = [&](WPARAM kind, int metric) {
+    const int size = GetSystemMetricsForDpi(metric, windowDpi);
+    const auto icon = LoadImageW(instance, MAKEINTRESOURCEW(IDI_ICON1), IMAGE_ICON, size, size, LR_SHARED);
+    if (icon) SendMessageW(hwnd, WM_SETICON, kind, reinterpret_cast<LPARAM>(icon));
+  };
+  setIcon(ICON_BIG, SM_CXICON);
+  setIcon(ICON_SMALL, SM_CXSMICON);
+
   // AppWindow uses physical pixels. Size the client for the current display.
   const auto dpi = static_cast<int>(GetDpiForSystem());
   RECT workArea{};
@@ -88,7 +99,7 @@ _Use_decl_annotations_ int CALLBACK WinMain(HINSTANCE instance, HINSTANCE, PSTR 
 
   // Get the ReactViewOptions so we can set the initial RN component to load
   auto viewOptions{reactNativeWin32App.ReactViewOptions()};
-  viewOptions.ComponentName(L"ChessCoach");
+  viewOptions.ComponentName(L"Intermezzo");
 
   // Start the app
   reactNativeWin32App.Start();
@@ -96,10 +107,10 @@ _Use_decl_annotations_ int CALLBACK WinMain(HINSTANCE instance, HINSTANCE, PSTR 
 }
 
 catch (winrt::hresult_error const& error) {
-  MessageBoxW(nullptr, error.message().c_str(), L"Local Chess Coach", MB_OK | MB_ICONERROR);
+  MessageBoxW(nullptr, error.message().c_str(), L"Intermezzo", MB_OK | MB_ICONERROR);
   return 1;
 }
 catch (std::exception const& error) {
-  MessageBoxA(nullptr, error.what(), "Local Chess Coach", MB_OK | MB_ICONERROR);
+  MessageBoxA(nullptr, error.what(), "Intermezzo", MB_OK | MB_ICONERROR);
   return 1;
 }

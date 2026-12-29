@@ -101,6 +101,9 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <TargetName>Intermezzo</TargetName>
+  </PropertyGroup>
   <ItemGroup>
     <ClInclude Include="ChessCoach.h" />
     <ClInclude Include="resource.h" />

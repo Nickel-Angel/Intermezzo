@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import {
+  Image,
   View,
   Text,
   Pressable,
@@ -16,7 +17,9 @@ import { Journal, SettingsPanel, Bot } from "./Journal";
 import { Review, Lines } from "./Analysis";
 import { useStudio } from "./useStudio";
 import { useDropdown, DropdownContext } from "./Dropdown";
-import { c, s, Picture, Btn, Line, IconButton } from "./ui";
+import logo from "./brand.json";
+import { displayName } from "../app.json";
+import { c, s, Btn, Line, IconButton } from "./ui";
 const theme = createTheme({
   mode: "dark",
   darkColors: { primary: c.mint, background: c.bg },
@@ -283,16 +286,12 @@ function Workspace() {
               },
             ]}
           >
-            <View
-              style={{ backgroundColor: c.mint, padding: 4, borderRadius: 10 }}
-            >
-              <Picture name="n" size={28} />
-            </View>
+            <Image source={logo} style={{ width: 36, height: 36 }} />
             <Text
               numberOfLines={1}
               style={[s.title, { flex: 1, fontSize: width < 540 ? 16 : 19 }]}
             >
-              {width < 540 ? "国际象棋教练" : "Local Chess Coach"}
+              {displayName}
             </Text>
             {width > 675 && (
               <View style={[s.row, { gap: 18, marginRight: 16 }]}>
